@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prumo: gestão de manutenção para hotéis e redes</title>
+<meta name="description" content="Chamados, checklists e rotinas da manutenção no celular, e a rede inteira num painel. Em uso nos 7 hotéis da Regional 2 da Rede Laghetto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Hallmark · shape: plumb line, one vertical rule from the hero to the proposal form · genre: modern-minimal · theme: custom · job: hire · idea: "a plumb line drops through the page and lands on the proposal" · vibe: "dark, exact, green line, hotel maintenance"
+ * paper: oklch(17% 0.014 165) · accent: oklch(77% 0.15 158) · display: Space Grotesk (brand face, chosen by the client) · body: Public Sans · hero: head and one sentence left, the real app on a phone switcher right · nav: wordmark, three anchors, one action · footer: two columns, Athos and the policy · imagery: the product (four real screenshots from the demo network) · signature: the real app, switched screen by screen beside the headline
+ * axes: dark/grotesk-medium/chromatic-green · posture: brand · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the green on near-black is the brand's own (icon), kept, balanced with a warm ink and one accent use per screen */
+/* waive 2b: near-black with one green accent is the client's chosen brand (monogram, Play icon), not a reflex */
+/* waive F4: the selected tab is a segmented control state, not a button */
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2rem;
+  --text-display: clamp(2.75rem, 4.6vw + 1rem, 5.5rem); --text-section: clamp(2rem, 2.4vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.6vw + 1rem, 1.5rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 520ms;
+  --container: 1280px; --gutter: 64px; --gap-columns: 48px; --section-gap: 152px;
+  --z-sticky-nav: 300; --z-toast: 500;
+  --color-paper: oklch(17% 0.014 165); --color-paper-2: oklch(21% 0.016 165); --color-paper-3: oklch(25% 0.018 165);
+  --color-ink: oklch(95% 0.012 120); --color-ink-2: oklch(80% 0.014 150); --color-muted: oklch(66% 0.015 160);
+  --color-rule: oklch(32% 0.02 165); --color-line: oklch(77% 0.15 158 / 0.55);
+  --color-accent: oklch(77% 0.15 158); --color-accent-ink: oklch(18% 0.03 160); --color-focus: oklch(86% 0.13 150);
+  --color-select: oklch(77% 0.15 158 / 0.3); --color-nav: oklch(17% 0.014 165); --color-accent-hover: oklch(83% 0.14 155); --color-shadow: oklch(5% 0.02 165 / 0.9); --color-disabled: oklch(30% 0.015 165);
+  --color-error: oklch(72% 0.16 27); --color-success: oklch(80% 0.14 155);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 14px; --radius-input: 10px; --radius-pill: 999px;
+  --tracking-display: -0.025em;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; scrollbar-color: var(--color-muted) var(--color-paper); }
+body { caret-color: var(--color-accent); margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-select); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 600; letter-spacing: var(--tracking-display); line-height: 1.02; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+img { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.skip { position: absolute; left: var(--space-md); top: -80px; z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-accent); color: var(--color-accent-ink); border-radius: var(--radius-input); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* nav */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-nav); border-bottom: 1px solid var(--color-rule); }
+.nav__in { display: flex; align-items: center; gap: var(--space-xl); min-height: 72px; }
+.brand { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg); letter-spacing: -0.02em; }
+.brand svg { width: 34px; height: 34px; }
+.brand small { font: 400 var(--text-sm)/1 var(--font-body); color: var(--color-muted); letter-spacing: 0; }
+.nav__links { display: flex; gap: var(--space-lg); margin-left: auto; list-style: none; padding: 0; margin-block: 0; }
+.nav__links a { text-decoration: none; color: var(--color-ink-2); font-size: var(--text-sm); padding: var(--space-xs) 0; transition: color var(--dur-short) var(--ease-out); }
+.nav__links a:hover { color: var(--color-ink); }
+
+/* controls */
+.btn { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.btn:hover { background: var(--color-accent-hover); }
+.btn:active { transform: translateY(1px); }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn:disabled, .btn[aria-busy="true"] { background: var(--color-disabled); border-color: var(--color-disabled); color: var(--color-ink-2); cursor: progress; transform: none; }
+.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-rule); }
+.btn--quiet:hover { background: var(--color-paper-2); }
+.nav .btn { min-height: 42px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+/* the plumb line */
+main { position: relative; }
+.line { position: absolute; top: 0; bottom: 0; left: max(calc(var(--gutter) / 2), calc((100% - var(--container)) / 2 + var(--gutter) / 2)); width: 1px; background: linear-gradient(var(--color-line), var(--color-line) 92%, transparent); pointer-events: none; }
+.mark { position: relative; }
+.mark::before { content: ""; position: absolute; left: calc(var(--gutter) / -2 - 6px); top: 0.35em; width: 12px; height: 12px; background: var(--color-accent); transform: rotate(45deg); border-radius: 2px; }
+section { padding-block: var(--section-gap) 0; }
+.h2 { font-size: var(--text-section); max-width: 18ch; }
+.lead { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 52ch; margin-top: var(--space-lg); }
+
+/* hero */
+.hero { padding-block: var(--space-3xl) 0; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: var(--gap-columns); align-items: center; }
+.hero h1 { font-size: var(--text-display); max-width: 11ch; }
+.hero p { font-size: var(--text-lead); color: var(--color-ink-2); max-width: 30ch; margin-top: var(--space-lg); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
+
+/* phone switcher, the signature */
+.screens { display: grid; justify-items: center; gap: var(--space-lg); }
+.phone { width: min(100%, 330px); aspect-ratio: 540 / 1158; border-radius: 34px; overflow: hidden; background: var(--color-paper-2); box-shadow: 0 0 0 1px var(--color-rule), 0 40px 80px -30px var(--color-shadow); position: relative; }
+.phone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: opacity var(--dur-long) var(--ease-out); }
+.js .phone img:not(.is-on) { opacity: 0; }
+.tabs { display: flex; gap: var(--space-2xs); padding: var(--space-2xs); border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); }
+.tabs button { min-height: 40px; padding: 0 var(--space-md); border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink-2); font-size: var(--text-sm); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.tabs button:hover { color: var(--color-ink); }
+.tabs button[aria-selected="true"] { background: var(--color-ink); color: var(--color-paper); }
+.tabs button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.cap { font-size: var(--text-sm); color: var(--color-muted); text-align: center; max-width: 34ch; min-height: 3em; }
+html:not(.js) .tabs { display: none; }
+
+/* in use */
+.use__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.hotels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--color-rule); }
+.hotels li { padding: var(--space-md) 0; border-bottom: 1px solid var(--color-rule); font-family: var(--font-display); font-size: var(--text-xl); letter-spacing: -0.015em; }
+.hotels li:nth-child(odd) { padding-right: var(--space-lg); }
+.big7 { font-family: var(--font-display); font-weight: 600; font-size: clamp(7rem, 14vw, 13rem); line-height: 0.85; letter-spacing: -0.05em; color: var(--color-ink); }
+
+/* three parts */
+.parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-lg); margin-top: var(--space-2xl); }
+.part { padding: var(--space-xl) var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); display: grid; gap: var(--space-sm); align-content: start; }
+.part h3 { font-size: var(--text-2xl); }
+.part p { color: var(--color-ink-2); }
+.part .who { font-size: var(--text-sm); color: var(--color-accent); }
+
+/* day to day */
+.day__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: start; margin-top: var(--space-2xl); }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); position: sticky; top: 112px; }
+.pair figure { margin: 0; }
+.pair .phone { width: 100%; border-radius: 26px; }
+.pair figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
+.feats { list-style: none; margin: 0; padding: 0; }
+.feats li { padding: var(--space-lg) 0; border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-2xs); }
+.feats li:last-child { border-bottom: 1px solid var(--color-rule); }
+.feats h3 { font-size: var(--text-title); letter-spacing: -0.015em; }
+.feats p { color: var(--color-ink-2); }
+
+/* model */
+.model { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); margin-top: var(--space-2xl); }
+.model__lead { font-family: var(--font-display); font-size: clamp(1.75rem, 2vw + 1rem, 2.75rem); line-height: 1.12; letter-spacing: -0.02em; max-width: 20ch; }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { counter-increment: s; display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--space-md); padding: var(--space-lg) 0; border-top: 1px solid var(--color-rule); }
+.steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--font-display); color: var(--color-accent); font-size: var(--text-lg); }
+.steps h3 { font-size: var(--text-title); }
+.steps p { color: var(--color-ink-2); margin-top: var(--space-2xs); }
+
+/* proposal */
+.ask { padding-bottom: var(--space-4xl); }
+.ask__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--gap-columns); align-items: start; }
+.form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper-2); }
+.field { display: grid; gap: var(--space-2xs); }
+.field--full { grid-column: 1 / -1; }
+.field label { font-size: var(--text-sm); color: var(--color-ink-2); }
+.field input, .field textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); outline: 2px solid transparent; outline-offset: 1px; transition: border-color var(--dur-short) var(--ease-out); }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:hover, .field textarea:hover { border-color: var(--color-muted); }
+.field input:focus-visible, .field textarea:focus-visible { outline-color: var(--color-focus); border-color: var(--color-accent); }
+.field input[aria-invalid], .field textarea[aria-invalid] { border-color: var(--color-error); }
+.form__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin-top: var(--space-xs); }
+.form__msg { font-size: var(--text-sm); color: var(--color-ink-2); min-height: 1.6em; }
+.form__msg[data-state="ok"] { color: var(--color-success); }
+.form__msg[data-state="err"] { color: var(--color-error); }
+.direct { margin-top: var(--space-xl); display: grid; gap: var(--space-xs); color: var(--color-ink-2); }
+.direct a { color: var(--color-ink); }
+
+/* footer */
+.foot { border-top: 1px solid var(--color-rule); padding-block: var(--space-2xl); }
+.foot__in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-xl); align-items: end; }
+.foot p { color: var(--color-muted); font-size: var(--text-sm); }
+.foot ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-lg); font-size: var(--text-sm); }
+.foot a { color: var(--color-ink-2); }
+.foot a:hover { color: var(--color-ink); }
+
+/* one reveal */
+.js [data-reveal] { opacity: 0; transform: translateY(12px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+@media (max-width: 60rem) {
+  :root { --gutter: 24px; --section-gap: 104px; --gap-columns: 40px; }
+  .nav__links { display: none; }
+  .nav .btn { margin-left: auto; }
+  .hero__grid, .use__grid, .day__grid, .model, .ask__grid { grid-template-columns: minmax(0, 1fr); }
+  .parts { grid-template-columns: minmax(0, 1fr); }
+  .pair { position: static; }
+  .line, .mark::before { display: none; }
+}
+@media (max-width: 40rem) {
+  :root { --gutter: 18px; --section-gap: 80px; }
+  .form { grid-template-columns: minmax(0, 1fr); padding: var(--space-lg); }
+  .hotels { grid-template-columns: minmax(0, 1fr); }
+  .tabs button { padding: 0 var(--space-sm); }
+  .brand small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .phone img, .btn, .tabs button { transition: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="brand" href="#topo" aria-label="Prumo, início">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="var(--color-paper-3)"/><g transform="translate(-8 -14)"><path d="M200 150V400" stroke="var(--color-accent)" stroke-width="44" stroke-linecap="round" fill="none"/><circle cx="278" cy="218" r="76" stroke="var(--color-accent)" stroke-width="44" fill="none"/><path d="M278 142V352" stroke="var(--color-ink)" stroke-width="8" stroke-linecap="round"/><path d="M278 350l20 28-20 28-20-28z" fill="var(--color-accent)"/></g></svg>
+      Prumo <small>por Athos</small>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#produto">Produto</a></li>
+      <li><a href="#rede">Em uso</a></li>
+      <li><a href="#implantacao">Implantação</a></li>
+    </ul>
+    <a class="btn" href="#proposta">Pedir proposta</a>
+  </div>
+</header>
+
+<main id="main">
+  <span class="line" aria-hidden="true"></span>
+
+  <section class="hero" id="topo">
+    <div class="container hero__grid">
+      <div class="mark">
+        <h1>Manutenção de hotel, no prumo.</h1>
+        <p>Chamados, checklists e rotinas no celular. A rede inteira num painel.</p>
+        <div class="actions">
+          <a class="btn" href="#proposta">Pedir proposta</a>
+          <a class="btn btn--quiet" href="#produto">Ver o app</a>
+        </div>
+      </div>
+      <div class="screens" data-switch>
+        <div class="phone">
+          <img class="is-on" data-screen="0" src="img/WhatsApp%20Image%202026-12-10%20at%2014.17.41%201.jpeg" width="540" height="1158" alt="Tela inicial do Prumo App: 20 chamados em aberto, 6 urgentes, 1 concluído hoje e o botão Novo chamado" fetchpriority="high">
+          <img data-screen="1" src="img/WhatsApp%20Image%202026-12-10%20at%2014.17.42.jpeg" width="540" height="1158" alt="Tela de atividades: alimentar caldeira, tratamento das piscinas, conferir bombas e leitura do gerador, cada uma com o último registro" loading="lazy">
+          <img data-screen="2" src="img/WhatsApp%20Image%202026-12-10%20at%2014.17.41%202.jpeg" width="540" height="1158" alt="Checklist diário com 7 de 8 itens verificados" loading="lazy">
+          <img data-screen="3" src="img/WhatsApp%20Image%202026-12-10%20at%2014.17.41.jpeg" width="540" height="1158" alt="Tela Mais com perfil do técnico, apartamentos e configuração de alertas" loading="lazy">
+        </div>
+        <div class="tabs" role="tablist" aria-label="Telas do Prumo App">
+          <button role="tab" aria-selected="true" data-to="0">Início</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-to="1">Atividades</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-to="2">Checklist</button>
+          <button role="tab" aria-selected="false" tabindex="-1" data-to="3">Mais</button>
+        </div>
+        <p class="cap" aria-live="polite" data-cap>O técnico abre o app e vê o que está em aberto, o que é urgente e o que vence.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rede">
+    <div class="container use__grid">
+      <div class="mark">
+        <p class="big7" aria-hidden="true">7</p>
+        <h2 class="h2">Hotéis rodando o Prumo hoje.</h2>
+        <p class="lead">Toda a Regional 2 da Rede Laghetto, na Serra Gaúcha, abre e fecha chamados pelo Prumo.</p>
+      </div>
+      <ul class="hotels" data-reveal>
+        <li>Laghetto Stilo Centro</li>
+        <li>Laghetto Stilo Borges</li>
+        <li>Laghetto Stilo Vita</li>
+        <li>Laghetto Stilo Garden</li>
+        <li>Laghetto Château</li>
+        <li>Laghetto Golden</li>
+        <li>Laghetto Pedras Altas</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="produto">
+    <div class="container">
+      <div class="mark">
+        <h2 class="h2">Três peças, um só sistema.</h2>
+        <p class="lead">Cada hotel tem o seu ambiente. A rede enxerga todos. Os dados de cada rede ficam separados.</p>
+      </div>
+      <div class="parts" data-reveal>
+        <article class="part">
+          <p class="who">Para quem está em campo</p>
+          <h3>Prumo App</h3>
+          <p>No celular do técnico, pelo Google Play. Entra com o código de 6 dígitos ou o QR do hotel.</p>
+        </article>
+        <article class="part">
+          <p class="who">Para cada hotel</p>
+          <h3>Prumo Hotel</h3>
+          <p>Chamados, apartamentos, checklists e atividades do hotel, com fotos e histórico.</p>
+        </article>
+        <article class="part">
+          <p class="who">Para a gestão da rede</p>
+          <h3>Prumo Controle</h3>
+          <p>O painel da rede: todos os hotéis, urgências, prazos e relatórios com fotos.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="dia">
+    <div class="container">
+      <div class="mark">
+        <h2 class="h2">O que muda no dia a dia.</h2>
+      </div>
+      <div class="day__grid">
+        <div class="pair">
+          <figure>
+            <div class="phone"><img src="img/WhatsApp%20Image%202026-12-10%20at%2014.17.42.jpeg" width="540" height="1158" alt="Atividades de rotina com o último registro e quem fez" loading="lazy"></div>
+            <figcaption>Atividades de rotina, com quem fez e quando.</figcaption>
+          </figure>
+          <figure>
+            <div class="phone"><img src="img/WhatsApp%20Image%202026-12-10%20at%2014.17.41%202.jpeg" width="540" height="1158" alt="Checklist diário com o percentual de itens verificados" loading="lazy"></div>
+            <figcaption>Checklist diário, semanal e mensal.</figcaption>
+          </figure>
+        </div>
+        <ul class="feats">
+          <li><h3>Chamado com foto e prazo</h3><p>Abre por apartamento ou área, com foto do problema e do serviço feito.</p></li>
+          <li><h3>Urgente não fica esquecido</h3><p>Alerta de chamado urgente e de prazo vencido no celular do técnico.</p></li>
+          <li><h3>Rotina que deixa rastro</h3><p>Caldeira, piscinas, bombas e gerador: cada registro com nome e horário.</p></li>
+          <li><h3>Alertas do jeito de cada um</h3><p>Som, vibração e horário ficam a critério do dono do celular.</p></li>
+          <li><h3>Relatório pronto para a diretoria</h3><p>O painel da rede gera o relatório com as fotos de cada hotel.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="implantacao">
+    <div class="container">
+      <div class="mark">
+        <h2 class="h2">Sem cobrança por apartamento.</h2>
+      </div>
+      <div class="model">
+        <p class="model__lead">O contrato é da rede. Cada hotel novo entra por um termo aditivo.</p>
+        <ol class="steps" data-reveal>
+          <li><div><h3>Proposta</h3><p>Você conta quantos hotéis e apartamentos tem. A proposta sai com a tabela da Prumo.</p></div></li>
+          <li><div><h3>Implantação</h3><p>Montamos o ambiente da rede, os hotéis, as áreas e os acessos.</p></div></li>
+          <li><div><h3>Entrega</h3><p>Códigos e QR de cada hotel, o app instalado e a equipe treinada.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="proposta">
+    <div class="container ask__grid">
+      <div class="mark">
+        <h2 class="h2">Peça uma proposta para a sua rede.</h2>
+        <p class="lead">Respondemos com a proposta e uma demonstração do sistema.</p>
+        <div class="direct">
+          <span>Prefere falar direto?</span>
+          <a href="https://wa.me/5554981720967">WhatsApp (54) 9 8172-0967</a>
+          <a href="mailto:prumo@athosadm.com.br">prumo@athosadm.com.br</a>
+        </div>
+      </div>
+      <form class="form" id="form-proposta" novalidate>
+        <div class="field"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required minlength="2"></div>
+        <div class="field"><label for="f-empresa">Hotel ou rede</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
+        <div class="field"><label for="f-email">E-mail</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+        <div class="field"><label for="f-fone">WhatsApp</label><input id="f-fone" name="fone" type="tel" autocomplete="tel" inputmode="tel"></div>
+        <div class="field"><label for="f-hoteis">Quantos hotéis</label><input id="f-hoteis" name="hoteis" type="number" min="1" max="1000" inputmode="numeric"></div>
+        <div class="field"><label for="f-aptos">Apartamentos no total</label><input id="f-aptos" name="aptos" type="number" min="1" max="100000" inputmode="numeric"></div>
+        <div class="field field--full"><label for="f-msg">Como é a manutenção hoje</label><textarea id="f-msg" name="mensagem" maxlength="2000"></textarea></div>
+        <div class="form__foot">
+          <button class="btn" type="submit">Enviar pedido</button>
+          <p class="form__msg" id="form-msg" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <div>
+      <a class="brand" href="/">Athos Apoio Administrativo</a>
+      <p>A Prumo é um produto da Athos. Serra Gaúcha, RS.</p>
+    </div>
+    <ul>
+      <li><a href="/">Athos</a></li>
+      <li><a href="/prumo-privacidade">Política de privacidade</a></li>
+      <li><a href="mailto:prumo@athosadm.com.br">prumo@athosadm.com.br</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const caps = [
+    'O técnico abre o app e vê o que está em aberto, o que é urgente e o que vence.',
+    'Rotinas como caldeira e piscinas ficam registradas com nome, horário e observação.',
+    'Checklist diário, semanal e mensal, com o andamento em percentual.',
+    'Perfil, apartamentos e alertas configurados pelo próprio técnico.'
+  ];
+  const sw = document.querySelector('[data-switch]');
+  if (sw) {
+    const tabs = [...sw.querySelectorAll('[role=tab]')], imgs = [...sw.querySelectorAll('[data-screen]')], cap = sw.querySelector('[data-cap]');
+    const show = (i, focus) => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+      imgs.forEach((m, k) => m.classList.toggle('is-on', k === i));
+      cap.textContent = caps[i];
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(i));
+      t.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') show((i + 1) % tabs.length, true);
+        if (e.key === 'ArrowLeft') show((i - 1 + tabs.length) % tabs.length, true);
+      });
+    });
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+  } else {
+    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-in'));
+  }
+
+  const SUPA = 'https://aeviragcoynacgclgzzi.supabase.co/rest/v1/rpc/prumo_contato';
+  const KEY = 'sb_publishable_ammVU-W0aYWBSGiq9CDKQQ_nZaFmCkx';
+  const form = document.getElementById('form-proposta');
+  const msg = document.getElementById('form-msg');
+  const say = (t, s) => { msg.textContent = t; msg.dataset.state = s || ''; };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = form.elements, nome = f.nome.value.trim(), email = f.email.value.trim(), fone = f.fone.value.trim();
+    [f.nome, f.email, f.fone].forEach((el) => el.removeAttribute('aria-invalid'));
+    if (nome.length < 2) { f.nome.setAttribute('aria-invalid', ''); say('Escreva o seu nome.', 'err'); f.nome.focus(); return; }
+    const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email), foneOk = fone.replace(/\D/g, '').length >= 10;
+    if (!emailOk && !foneOk) { f.email.setAttribute('aria-invalid', ''); f.fone.setAttribute('aria-invalid', ''); say('Informe um e-mail ou um WhatsApp com DDD para a resposta.', 'err'); f.email.focus(); return; }
+    const btn = form.querySelector('button[type=submit]');
+    btn.setAttribute('aria-busy', 'true'); btn.disabled = true; say('Enviando...');
+    const num = (v) => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : null; };
+    try {
+      const r = await fetch(SUPA, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
+        body: JSON.stringify({ p_nome: nome, p_email: email, p_fone: fone, p_empresa: f.empresa.value.trim(), p_hoteis: num(f.hoteis.value), p_aptos: num(f.aptos.value), p_mensagem: f.mensagem.value.trim() }) });
+      if (!r.ok) throw new Error(await r.text());
+      form.reset(); say('Pedido recebido. Respondemos em breve com a proposta.', 'ok');
+    } catch (err) {
+      say('Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp (54) 9 8172-0967.', 'err');
+    } finally { btn.removeAttribute('aria-busy'); btn.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>
