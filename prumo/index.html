@@ -28,6 +28,7 @@
   --color-rule: oklch(32% 0.02 165); --color-line: oklch(77% 0.15 158 / 0.55);
   --color-accent: oklch(77% 0.15 158); --color-accent-ink: oklch(18% 0.03 160); --color-focus: oklch(86% 0.13 150);
   --color-select: oklch(77% 0.15 158 / 0.3); --color-nav: oklch(17% 0.014 165); --color-accent-hover: oklch(83% 0.14 155); --color-shadow: oklch(5% 0.02 165 / 0.9); --color-disabled: oklch(30% 0.015 165);
+  --color-qr-bg: oklch(98% 0.005 120); --color-qr-ink: oklch(17% 0.014 165);
   --color-error: oklch(72% 0.16 27); --color-success: oklch(80% 0.14 155);
   --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif; --font-body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
   --radius-card: 14px; --radius-input: 10px; --radius-pill: 999px;
@@ -120,6 +121,15 @@ html:not(.js) .tabs { display: none; }
 .part p { color: var(--color-ink-2); }
 .part .who { font-size: var(--text-sm); color: var(--color-accent); }
 
+/* get the app */
+.get { margin-top: var(--space-2xl); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--gap-columns); align-items: center; padding: var(--space-xl); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
+.get h3 { font-size: var(--text-2xl); }
+.get p { color: var(--color-ink-2); margin-top: var(--space-sm); max-width: 46ch; }
+.get .btn { margin-top: var(--space-lg); }
+.qr { margin: 0; display: grid; justify-items: center; gap: var(--space-xs); }
+.qr svg { width: 168px; height: 168px; padding: var(--space-sm); background: var(--color-qr-bg); border-radius: 12px; }
+.qr figcaption { font-size: var(--text-sm); color: var(--color-muted); }
+
 /* day to day */
 .day__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-columns); align-items: start; margin-top: var(--space-2xl); }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); position: sticky; top: 112px; }
@@ -180,6 +190,7 @@ html:not(.js) .tabs { display: none; }
   .hero__grid, .day__grid, .model, .ask__grid { grid-template-columns: minmax(0, 1fr); }
   .parts { grid-template-columns: minmax(0, 1fr); }
   .pair { position: static; }
+  .get { grid-template-columns: minmax(0, 1fr); }
   .line, .mark::before { display: none; }
 }
 @media (max-width: 40rem) {
@@ -188,6 +199,7 @@ html:not(.js) .tabs { display: none; }
   .grid-num { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tabs button { padding: 0 var(--space-sm); }
   .brand small { display: none; }
+  .qr { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -224,7 +236,7 @@ html:not(.js) .tabs { display: none; }
         <p>Chamados, checklists e rotinas no celular. A rede inteira num painel.</p>
         <div class="actions">
           <a class="btn" href="#proposta">Pedir proposta</a>
-          <a class="btn btn--quiet" href="#produto">Ver o app</a>
+          <a class="btn btn--quiet" href="#app">Baixar o app</a>
         </div>
       </div>
       <div class="screens" data-switch>
@@ -293,6 +305,17 @@ html:not(.js) .tabs { display: none; }
           <h3>Prumo Controle</h3>
           <p>O painel da rede: todos os hotéis, urgências, prazos e relatórios com fotos.</p>
         </article>
+      </div>
+      <div class="get" id="app">
+        <div>
+          <h3>Prumo App no Google Play</h3>
+          <p>Para a equipe de manutenção das redes que usam a Prumo. Baixe, entre com o código do hotel e faça o login.</p>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=app.prumo.manutencao" target="_blank" rel="noopener">Baixar no Google Play</a>
+        </div>
+        <figure class="qr">
+          <svg viewBox="0 0 41 41" role="img" aria-label="QR Code para baixar o Prumo App no Google Play" shape-rendering="crispEdges"><rect width="41" height="41" fill="var(--color-qr-bg)"/><path d="M2 2h7v1h-7zM10 2h3v1h-3zM16 2h1v1h-1zM19 2h1v1h-1zM21 2h5v1h-5zM28 2h1v1h-1zM32 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM12 3h1v1h-1zM14 3h8v1h-8zM23 3h1v1h-1zM25 3h2v1h-2zM30 3h1v1h-1zM32 3h1v1h-1zM38 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h6v1h-6zM18 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM25 4h1v1h-1zM27 4h4v1h-4zM32 4h1v1h-1zM34 4h3v1h-3zM38 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h2v1h-2zM19 5h2v1h-2zM23 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM30 5h1v1h-1zM32 5h1v1h-1zM34 5h3v1h-3zM38 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h3v1h-3zM16 6h2v1h-2zM20 6h2v1h-2zM23 6h2v1h-2zM27 6h2v1h-2zM30 6h1v1h-1zM32 6h1v1h-1zM34 6h3v1h-3zM38 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM11 7h2v1h-2zM17 7h1v1h-1zM24 7h2v1h-2zM27 7h2v1h-2zM32 7h1v1h-1zM38 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM30 8h1v1h-1zM32 8h7v1h-7zM11 9h1v1h-1zM13 9h1v1h-1zM16 9h2v1h-2zM19 9h4v1h-4zM24 9h2v1h-2zM27 9h4v1h-4zM2 10h1v1h-1zM5 10h6v1h-6zM13 10h2v1h-2zM17 10h1v1h-1zM21 10h1v1h-1zM23 10h4v1h-4zM28 10h1v1h-1zM30 10h2v1h-2zM34 10h1v1h-1zM36 10h3v1h-3zM5 11h1v1h-1zM7 11h1v1h-1zM12 11h1v1h-1zM14 11h3v1h-3zM18 11h3v1h-3zM26 11h1v1h-1zM29 11h1v1h-1zM31 11h1v1h-1zM33 11h5v1h-5zM3 12h1v1h-1zM6 12h1v1h-1zM8 12h5v1h-5zM17 12h2v1h-2zM21 12h5v1h-5zM27 12h1v1h-1zM29 12h4v1h-4zM34 12h2v1h-2zM38 12h1v1h-1zM4 13h4v1h-4zM9 13h6v1h-6zM16 13h1v1h-1zM18 13h2v1h-2zM21 13h2v1h-2zM24 13h1v1h-1zM28 13h1v1h-1zM31 13h2v1h-2zM36 13h3v1h-3zM3 14h2v1h-2zM6 14h1v1h-1zM8 14h3v1h-3zM12 14h3v1h-3zM16 14h2v1h-2zM26 14h1v1h-1zM30 14h1v1h-1zM32 14h1v1h-1zM38 14h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM14 15h2v1h-2zM17 15h2v1h-2zM20 15h1v1h-1zM23 15h1v1h-1zM25 15h6v1h-6zM34 15h2v1h-2zM4 16h1v1h-1zM8 16h1v1h-1zM16 16h3v1h-3zM20 16h2v1h-2zM27 16h3v1h-3zM32 16h1v1h-1zM34 16h5v1h-5zM3 17h3v1h-3zM7 17h1v1h-1zM11 17h1v1h-1zM13 17h4v1h-4zM22 17h3v1h-3zM29 17h1v1h-1zM33 17h1v1h-1zM35 17h4v1h-4zM7 18h3v1h-3zM11 18h4v1h-4zM19 18h2v1h-2zM23 18h2v1h-2zM26 18h2v1h-2zM29 18h1v1h-1zM32 18h2v1h-2zM36 18h2v1h-2zM2 19h3v1h-3zM6 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h2v1h-2zM19 19h1v1h-1zM23 19h2v1h-2zM27 19h3v1h-3zM33 19h1v1h-1zM35 19h1v1h-1zM2 20h2v1h-2zM6 20h3v1h-3zM14 20h2v1h-2zM18 20h2v1h-2zM21 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM29 20h2v1h-2zM33 20h1v1h-1zM36 20h1v1h-1zM38 20h1v1h-1zM5 21h2v1h-2zM10 21h1v1h-1zM13 21h6v1h-6zM20 21h3v1h-3zM24 21h1v1h-1zM26 21h5v1h-5zM32 21h1v1h-1zM35 21h1v1h-1zM38 21h1v1h-1zM3 22h2v1h-2zM7 22h2v1h-2zM11 22h2v1h-2zM18 22h2v1h-2zM21 22h2v1h-2zM26 22h1v1h-1zM28 22h1v1h-1zM30 22h6v1h-6zM2 23h1v1h-1zM4 23h1v1h-1zM6 23h2v1h-2zM12 23h2v1h-2zM17 23h1v1h-1zM19 23h3v1h-3zM25 23h1v1h-1zM28 23h2v1h-2zM34 23h1v1h-1zM36 23h1v1h-1zM2 24h1v1h-1zM5 24h1v1h-1zM8 24h1v1h-1zM10 24h3v1h-3zM16 24h3v1h-3zM23 24h1v1h-1zM25 24h1v1h-1zM29 24h1v1h-1zM32 24h2v1h-2zM35 24h1v1h-1zM38 24h1v1h-1zM3 25h1v1h-1zM5 25h2v1h-2zM11 25h2v1h-2zM14 25h2v1h-2zM18 25h1v1h-1zM20 25h1v1h-1zM29 25h1v1h-1zM32 25h5v1h-5zM2 26h1v1h-1zM4 26h2v1h-2zM7 26h10v1h-10zM19 26h1v1h-1zM21 26h4v1h-4zM26 26h1v1h-1zM30 26h1v1h-1zM32 26h2v1h-2zM2 27h2v1h-2zM7 27h1v1h-1zM11 27h1v1h-1zM14 27h3v1h-3zM20 27h2v1h-2zM24 27h2v1h-2zM27 27h3v1h-3zM33 27h2v1h-2zM2 28h7v1h-7zM10 28h2v1h-2zM13 28h1v1h-1zM17 28h1v1h-1zM24 28h1v1h-1zM27 28h3v1h-3zM32 28h2v1h-2zM36 28h3v1h-3zM2 29h1v1h-1zM5 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM13 29h1v1h-1zM15 29h2v1h-2zM18 29h1v1h-1zM21 29h1v1h-1zM24 29h3v1h-3zM29 29h1v1h-1zM31 29h2v1h-2zM34 29h3v1h-3zM2 30h1v1h-1zM4 30h1v1h-1zM7 30h3v1h-3zM13 30h1v1h-1zM15 30h3v1h-3zM21 30h2v1h-2zM24 30h5v1h-5zM30 30h5v1h-5zM36 30h3v1h-3zM10 31h1v1h-1zM16 31h2v1h-2zM19 31h1v1h-1zM21 31h4v1h-4zM30 31h1v1h-1zM34 31h1v1h-1zM36 31h1v1h-1zM2 32h7v1h-7zM10 32h4v1h-4zM15 32h3v1h-3zM19 32h3v1h-3zM25 32h1v1h-1zM27 32h1v1h-1zM30 32h1v1h-1zM32 32h1v1h-1zM34 32h1v1h-1zM37 32h2v1h-2zM2 33h1v1h-1zM8 33h1v1h-1zM10 33h1v1h-1zM12 33h1v1h-1zM16 33h1v1h-1zM23 33h1v1h-1zM25 33h3v1h-3zM30 33h1v1h-1zM34 33h1v1h-1zM37 33h1v1h-1zM2 34h1v1h-1zM4 34h3v1h-3zM8 34h1v1h-1zM10 34h1v1h-1zM12 34h1v1h-1zM17 34h2v1h-2zM20 34h1v1h-1zM22 34h2v1h-2zM26 34h1v1h-1zM28 34h7v1h-7zM38 34h1v1h-1zM2 35h1v1h-1zM4 35h3v1h-3zM8 35h1v1h-1zM10 35h7v1h-7zM22 35h1v1h-1zM24 35h2v1h-2zM27 35h6v1h-6zM36 35h1v1h-1zM38 35h1v1h-1zM2 36h1v1h-1zM4 36h3v1h-3zM8 36h1v1h-1zM12 36h1v1h-1zM15 36h1v1h-1zM19 36h1v1h-1zM23 36h5v1h-5zM29 36h2v1h-2zM34 36h2v1h-2zM38 36h1v1h-1zM2 37h1v1h-1zM8 37h1v1h-1zM12 37h2v1h-2zM15 37h3v1h-3zM19 37h2v1h-2zM34 37h5v1h-5zM2 38h7v1h-7zM10 38h1v1h-1zM13 38h2v1h-2zM16 38h1v1h-1zM18 38h1v1h-1zM21 38h2v1h-2zM24 38h1v1h-1zM26 38h1v1h-1zM30 38h1v1h-1zM32 38h2v1h-2zM38 38h1v1h-1z" fill="var(--color-qr-ink)"/></svg>
+          <figcaption>Aponte a câmera do celular</figcaption>
+        </figure>
       </div>
     </div>
   </section>
